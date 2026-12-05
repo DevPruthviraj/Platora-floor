@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/*
+ * Platora design tokens — "Pine & Saffron"
+ * Tenant branding is applied at runtime by overriding the --brand* / --accent* variables
+ * (see src/components/brand/brand-theme.tsx). Tenants never inject raw CSS.
+ */
+:root {
+  /* Tenant-overridable brand tokens (defaults = Platora) */
+  --brand: #135241;
+  --brand-strong: #0e362d;
+  --brand-soft: #d5eae2;
+  --brand-ink: #ffffff;
+  --accent: #f9a225;
+  --accent-ink: #3b1d06;
+
+  /* Guest (light, warm) surface tokens */
+  --canvas: #fbf8f3;
+  --surface: #ffffff;
+  --surface-2: #f5f0e8;
+  --line: #ece4d7;
+  --ink: #1a1d1b;
+  --ink-2: #4a514d;
+  --ink-3: #868d88;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@theme {
+  --color-pine-50: #eef6f3;
+  --color-pine-100: #d5eae2;
+  --color-pine-200: #a9d4c4;
+  --color-pine-300: #74b8a0;
+  --color-pine-400: #449a7e;
+  --color-pine-500: #237d63;
+  --color-pine-600: #17654f;
+  --color-pine-700: #135241;
+  --color-pine-800: #114236;
+  --color-pine-900: #0e362d;
+  --color-pine-950: #071f1a;
+
+  --color-saffron-50: #fff8eb;
+  --color-saffron-100: #feebc7;
+  --color-saffron-200: #fdd58a;
+  --color-saffron-300: #fbba4d;
+  --color-saffron-400: #f9a225;
+  --color-saffron-500: #f0820f;
+  --color-saffron-600: #d45f09;
+  --color-saffron-700: #b0420c;
+
+  /* Staff "service mode" (dark, pine-tinted) */
+  --color-night: #0a1110;
+  --color-night-1: #0f1817;
+  --color-night-2: #15201e;
+  --color-night-3: #1c2a27;
+  --color-night-line: #243532;
+  --color-night-text: #e6eeeb;
+  --color-night-muted: #8ea19b;
+
+  --shadow-card: 0 1px 2px rgb(26 29 27 / 0.04), 0 4px 16px -4px rgb(26 29 27 / 0.08);
+  --shadow-float: 0 12px 32px -8px rgb(14 54 45 / 0.35);
+
+  --animate-pulse-ring: pulse-ring 1.6s ease-out infinite;
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgb(249 162 37 / 0.55);
+    }
+    100% {
+      box-shadow: 0 0 0 12px rgb(249 162 37 / 0);
+    }
+  }
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
